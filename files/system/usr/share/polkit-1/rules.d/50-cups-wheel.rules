@@ -1,0 +1,12 @@
+// Allow local active users in the 'wheel' group to manage CUPS printers
+// via cups-pk-helper (e.g. system-config-printer) without needing a
+// separate graphical polkit authentication agent under Hyprland.
+
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.opensuse.cupspkhelper.mechanism.") === 0 &&
+        subject.isInGroup("wheel") &&
+        subject.local &&
+        subject.active) {
+        return polkit.Result.YES;
+    }
+});

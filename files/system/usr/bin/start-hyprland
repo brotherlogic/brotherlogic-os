@@ -28,9 +28,22 @@ fi
 # Prioritize local configuration
 if [ -f "$HOME/.config/hypr/hyprland.lua" ]; then
     echo "Starting Hyprland with local config: $HOME/.config/hypr/hyprland.lua"
-    exec Hyprland -c "$HOME/.config/hypr/hyprland.lua"
+    HYPR_CONF="$HOME/.config/hypr/hyprland.lua"
 else
     echo "Local config not found, falling back to system default"
-    default_conf="/usr/share/hypr/hyprland.lua"
-    exec Hyprland -c "$default_conf"
+    HYPR_CONF="/usr/share/hypr/hyprland.lua"
 fi
+
+HYPR_PID=""
+cleanup() {
+    if [ -n "$HYPR_PID" ] && kill -0 "$HYPR_PID" 2>/dev/null; then
+        kill -TERM "$HYPR_PID" 2>/dev/null || true
+        wait "$HYPR_PID" 2>/dev/null || true
+    fi
+    systemctl --user stop hyprland-session.target 2>/dev/null || true
+}
+trap cleanup EXIT TERM INT
+
+Hyprland -c "$HYPR_CONF" &
+HYPR_PID=$!
+wait "$HYPR_PID"

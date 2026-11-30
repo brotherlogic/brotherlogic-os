@@ -65,6 +65,7 @@ modules:
         - prometheus-node-exporter
         - lm_sensors
         - thonny
+        - system-config-printer
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -128,10 +129,13 @@ modules:
       - "npm install -g @google/gemini-cli"
       - "chmod +x /usr/bin/set-hostname.sh"
       - "chmod +x /usr/bin/setup-gws.sh"
+      - "chmod +x /usr/bin/setup-default-printer.sh"
+      - "chmod +x /usr/lib/NetworkManager/dispatcher.d/no-wait.d/90-setup-default-printer.sh"
       - "systemctl enable set-hostname.service"
       - "systemctl enable sshd.service"
       - "systemctl enable virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket"
       - "systemctl enable prometheus-node-exporter.service"
+      - "systemctl enable cups.service cups-browsed.service setup-default-printer.service"
 
   - type: script
     snippets:
