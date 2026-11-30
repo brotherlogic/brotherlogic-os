@@ -1,0 +1,11 @@
+[Unit]
+Description=Set default CUPS printer from auto-discovered network printers
+After=cups.service cups-browsed.service avahi-daemon.service network-online.target
+Wants=cups.service cups-browsed.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/setup-default-printer.sh
+
+[Install]
+WantedBy=multi-user.target

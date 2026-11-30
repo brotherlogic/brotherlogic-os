@@ -44,6 +44,7 @@ local terminal = "ghostty"
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 hl.on("hyprland.start", function ()
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprland-session.target")
     hl.exec_cmd("systemctl --user start waybar")
     hl.exec_cmd("swaybg -i /usr/share/backgrounds/f43-day.png -m fill")
     hl.exec_cmd("hypridle")
