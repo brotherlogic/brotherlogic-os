@@ -1,0 +1,13 @@
+[Unit]
+Description=Ensure configured user group memberships are applied
+After=local-fs.target systemd-sysusers.service
+Before=systemd-user-sessions.service
+ConditionPathIsReadWrite=/etc
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setup-user-groups.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
