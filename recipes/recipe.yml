@@ -130,12 +130,14 @@ modules:
       - "chmod +x /usr/bin/set-hostname.sh"
       - "chmod +x /usr/bin/setup-gws.sh"
       - "chmod +x /usr/bin/setup-default-printer.sh"
+      - "chmod +x /usr/bin/setup-user-groups.sh"
       - "chmod +x /usr/lib/NetworkManager/dispatcher.d/no-wait.d/90-setup-default-printer.sh"
       - "systemctl enable set-hostname.service"
       - "systemctl enable sshd.service"
       - "systemctl enable virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket"
       - "systemctl enable prometheus-node-exporter.service"
       - "systemctl enable cups.service cups-browsed.service setup-default-printer.service"
+      - "systemctl enable setup-user-groups.service"
 
   - type: script
     snippets:
